@@ -1,0 +1,595 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cognitive profile test</title>
+<meta name="claude:search" content="An interactive self-assessment with twelve short timed sections. It covers working memory, word recall, spatial memory, mental rotation, logic, problem solving, general knowledge, vocabulary, task switching, reaction speed and idea generation, then shows a radar chart and bar profile. Similar to an IQ-style or brain training battery, but not a clinical test.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: test-booklet feel. Slim header with a segmented progress bar, one task card at a time, mono numerals for timers and scores. */
+:root{
+  --bg:#f1f4f8; --surface:#ffffff; --ink:#14202b; --muted:#586878; --line:#d3dce5;
+  --accent:#2955d4; --accent-ink:#ffffff; --soft:#e5ecfb;
+  --amber:#a85f0f; --amber-soft:#fbecd8;
+  --good:#1c8458; --bad:#c13f36; --on-sig:#ffffff;
+  --shadow:0 1px 2px rgba(20,32,43,.07);
+  --f-head:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151b; --surface:#17202a; --ink:#e6edf3; --muted:#93a4b3; --line:#2a3744;
+  --accent:#7ba0ff; --accent-ink:#0f151b; --soft:#1e2c47;
+  --amber:#f0a24a; --amber-soft:#3a2b17;
+  --good:#45c48a; --bad:#ff7b70; --on-sig:#0f151b; --shadow:none; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#17202a; --ink:#e6edf3; --muted:#93a4b3; --line:#2a3744;
+  --accent:#7ba0ff; --accent-ink:#0f151b; --soft:#1e2c47;
+  --amber:#f0a24a; --amber-soft:#3a2b17;
+  --good:#45c48a; --bad:#ff7b70; --on-sig:#0f151b; --shadow:none; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);
+  padding-block:18px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand{font:700 15px var(--f-head);letter-spacing:.02em}
+.step{font:500 13px var(--f-mono);color:var(--muted)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.seg i{height:5px;border-radius:3px;background:var(--line)}
+.seg i.done{background:var(--accent)}
+.seg i.cur{background:var(--ink)}
+main{display:grid;gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.center{text-align:center}
+h1,h2{font-family:var(--f-head);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h1{font-size:30px} h2{font-size:23px}
+h3{font:700 16px var(--f-head);margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.eyebrow{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px}
+.q{font:500 19px/1.4 var(--f-head);margin:0 0 16px;text-wrap:balance}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.list{margin:0 0 16px;padding-left:20px;display:grid;gap:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{font:600 15px var(--f-body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.07)}
+button:focus-visible,.field:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opts{display:grid;gap:10px}
+.opt{font:500 16px var(--f-body);text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover{border-color:var(--accent);background:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two .opt{text-align:center;font-weight:600}
+.field{font:500 20px var(--f-body);width:100%;padding:11px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+textarea.field{font:400 16px/1.5 var(--f-body);resize:vertical}
+.timer{font-size:34px;margin:0 0 10px;color:var(--accent)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:8px 0 18px}
+.words span{font:600 19px var(--f-head);background:var(--soft);border-radius:10px;padding:12px 8px;text-align:center}
+.bigdigit{font-size:76px;height:96px;line-height:96px;color:var(--accent)}
+.corsi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(300px,100%);margin:6px auto 14px}
+.tile{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;transition:background .08s}
+.tile:disabled{cursor:default}
+.tile.lit{background:var(--accent);border-color:var(--accent)}
+.rot-target{width:min(190px,60%);margin:0 auto 6px}
+.rot-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rot-opts button{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.rot-opts button:hover{border-color:var(--accent);background:var(--soft)}
+svg .cell{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.cue{display:inline-block;font:700 18px var(--f-head);letter-spacing:.14em;padding:6px 18px;border-radius:999px;margin:4px 0 8px}
+.cue.color{background:var(--soft);color:var(--accent)}
+.cue.shape{background:var(--amber-soft);color:var(--amber)}
+.stim{height:130px;display:grid;place-items:center}
+.stim svg{width:110px;height:110px}
+.c-red{fill:#d9473f}.c-blue{fill:#2f6bdc}
+.react{width:100%;height:220px;border:0;border-radius:14px;font:700 22px var(--f-head);color:var(--on-sig);cursor:pointer;touch-action:manipulation}
+.react.wait{background:var(--bad)}.react.go{background:var(--good)}
+.react.done{background:var(--accent);color:var(--accent-ink)}
+.react.early{background:var(--amber);color:var(--on-sig)}
+.big{font:700 44px var(--f-mono);color:var(--accent);margin:0 0 4px}
+.rb{display:grid;gap:5px;margin-bottom:16px}
+.rb-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rb-n{font:600 15px var(--f-head)}
+.rb-s{font-size:15px}
+.track{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.rb-note{font-size:13px;color:var(--muted);margin:0}
+.radar{width:100%;max-width:520px;margin:0 auto;display:block}
+.radar .ring,.radar .axis{fill:none;stroke:var(--line)}
+.radar .poly{fill:var(--accent);fill-opacity:.2;stroke:var(--accent);stroke-width:2}
+.radar .dot{fill:var(--accent)}
+.radar .lbl{fill:var(--muted);font:11px var(--f-body)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tag{display:inline-block;font:600 12px var(--f-body);padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);margin-right:6px}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+@media (max-width:480px){.card{padding:18px}h1{font-size:26px}.bigdigit{font-size:62px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top"><div class="brand">Cognitive profile test</div><div class="step" id="step"></div></header>
+  <div class="seg" id="seg" aria-hidden="true"></div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var stage=$('#stage'),segEl=$('#seg'),stepEl=$('#step');
+var rand=function(a,b){return Math.floor(Math.random()*(b-a+1))+a};
+var pick=function(a){return a[rand(0,a.length-1)]};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rand(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var mean=function(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:NaN};
+var median=function(a){var s=a.slice().sort(function(x,y){return x-y});var m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+
+var timers=[],keyHandler=null;
+function later(f,ms){var t=setTimeout(f,ms);timers.push(t);return t}
+function every(f,ms){var t=setInterval(f,ms);timers.push(t);return t}
+function reset(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[];keyHandler=null}
+document.addEventListener('keydown',function(e){if(keyHandler)keyHandler(e)});
+function show(html){reset();stage.innerHTML=html;try{window.scrollTo(0,0)}catch(e){}}
+
+/* ---------- content ---------- */
+var POOL=['anchor','blanket','candle','dolphin','engine','feather','garden','hammer','island','jacket','kettle','ladder','mirror','needle','orange','pillow','quarry','ribbon','saddle','tunnel','umbrella','violin','window','yogurt','zipper','compass','bucket','castle','donkey','eagle','fabric','glacier','helmet','lantern','magnet','nutmeg','oyster','pepper','rocket','spider'];
+
+var LOGIC=[
+ {q:'All bloops are razzies. All razzies are lazzies. Which statement must be true?',o:['All bloops are lazzies','All lazzies are bloops','Some lazzies are not razzies','No bloops are lazzies'],a:0},
+ {q:'What comes next? 2, 6, 12, 20, 30, ?',o:['36','40','42','44'],a:2},
+ {q:'If it rains, the match is cancelled. The match was not cancelled. What follows?',o:['It rained','It did not rain','The sun was shining','Nothing can be concluded'],a:1},
+ {q:'What comes next? 3, 5, 9, 17, 33, ?',o:['49','57','65','66'],a:2},
+ {q:'Ayesha is taller than Bilal. Bilal is taller than Chen. Dara is shorter than Chen but taller than Eli. Who is the second tallest?',o:['Ayesha','Bilal','Chen','Dara'],a:1},
+ {q:'Pen is to writer as scalpel is to what?',o:['Patient','Hospital','Surgeon','Blade'],a:2},
+ {q:'Find the pattern: AZ, BY, CX, ?',o:['DV','DW','EW','CW'],a:1},
+ {q:'Knights always tell the truth and liars always lie. A says: "We are both liars." What are A and B?',o:['Both are liars','A is a knight and B is a liar','A is a liar and B is a knight','Both are knights'],a:2}
+];
+var PROB=[
+ {q:'A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost?',o:['10 cents','5 cents','1 cent','15 cents'],a:1},
+ {q:'Five machines make five widgets in five minutes. How long do 100 machines need to make 100 widgets?',o:['100 minutes','20 minutes','5 minutes','1 minute'],a:2},
+ {q:'Lily pads on a lake double in area every day. They cover the whole lake on day 48. On which day did they cover half of it?',o:['Day 24','Day 47','Day 46','Day 12'],a:1},
+ {q:'A farmer has 17 sheep. All but 9 run away. How many sheep are left?',o:['8','9','17','26'],a:1},
+ {q:'A train leaves at 2:15 pm at 80 km/h. A second train leaves the same station on the same line at 2:45 pm at 120 km/h. When does it catch up?',o:['3:15 pm','3:30 pm','3:45 pm','4:15 pm'],a:2},
+ {q:'A shirt costs $40 after a 20% discount. What was the original price?',o:['$48','$50','$52','$60'],a:1},
+ {q:'Sam is twice as old as Tara. Ten years ago Sam was three times as old as Tara. How old is Tara now?',o:['15','20','25','30'],a:1}
+];
+var KNOW=[
+ {q:'What is the capital of Australia?',o:['Sydney','Canberra','Melbourne','Perth'],a:1},
+ {q:'Which chemical symbol stands for sodium?',o:['Na','So','Sd','S'],a:0},
+ {q:'Who wrote Pride and Prejudice?',o:['Charlotte Brontë','Jane Austen','George Eliot','Mary Shelley'],a:1},
+ {q:'Which planet takes the least time to orbit the Sun?',o:['Mercury','Venus','Mars','Earth'],a:0},
+ {q:'In which year did the Second World War end?',o:['1943','1944','1945','1946'],a:2},
+ {q:'Which part of a cell is the main site of ATP production?',o:['Ribosome','Mitochondrion','Golgi apparatus','Lysosome'],a:1},
+ {q:'What is the smallest prime number?',o:['0','1','2','3'],a:2},
+ {q:'Which city was the first capital of Pakistan?',o:['Lahore','Karachi','Rawalpindi','Islamabad'],a:1},
+ {q:'What is the SI unit of electrical resistance?',o:['Volt','Ampere','Ohm','Farad'],a:2},
+ {q:'Which gas makes up most of Earth\u2019s atmosphere?',o:['Oxygen','Nitrogen','Carbon dioxide','Argon'],a:1},
+ {q:'Who developed the general theory of relativity?',o:['Isaac Newton','Niels Bohr','Albert Einstein','Max Planck'],a:2},
+ {q:'Which language family does English belong to?',o:['Romance','Germanic','Slavic','Celtic'],a:1}
+];
+var VOCAB=[
+ {q:'Closest in meaning to <b>ephemeral</b>',o:['Short-lived','Ancient','Delicate','Harmless'],a:0},
+ {q:'Closest in meaning to <b>candid</b>',o:['Frank','Polite','Hidden','Nervous'],a:0},
+ {q:'Closest in meaning to <b>meticulous</b>',o:['Very careful with details','Easily angered','Slow to learn','Generous'],a:0},
+ {q:'Closest in meaning to <b>pragmatic</b>',o:['Practical','Idealistic','Hesitant','Wasteful'],a:0},
+ {q:'Closest in meaning to <b>ubiquitous</b>',o:['Found everywhere','Very expensive','Hard to see','Short-lived'],a:0},
+ {q:'Closest in meaning to <b>mitigate</b>',o:['Make less severe','Make official','Delay','Blame'],a:0},
+ {q:'Closest in meaning to <b>perfunctory</b>',o:['Done with minimal effort','Extremely thorough','Fiercely competitive','Openly hostile'],a:0},
+ {q:'Closest in meaning to <b>equivocate</b>',o:['Speak vaguely to avoid commitment','Agree strongly','Argue loudly','Apologise sincerely'],a:0}
+];
+
+/* ---------- generic multiple choice ---------- */
+function mcq(items,done,label){
+  var n=0,correct=0;
+  function render(){
+    var it=items[n];
+    var order=shuffle(it.o.map(function(t,k){return {t:t,k:k}}));
+    show('<div class="card"><p class="eyebrow">'+label+' '+(n+1)+' of '+items.length+'</p><p class="q">'+it.q+'</p><div class="opts">'+
+      order.map(function(o){return '<button class="opt" data-k="'+o.k+'">'+o.t+'</button>'}).join('')+'</div></div>');
+    stage.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+      if(+b.dataset.k===it.a)correct++;
+      n++; if(n<items.length)render(); else done(correct);
+    }});
+  }
+  render();
+}
+function mcqModule(items,label,unit){
+  return function(done){mcq(items,function(c){
+    done({score:c/items.length*100,note:c+' of '+items.length+' correct'});
+  },label)};
+}
+
+/* ---------- 1 & 12: word recall ---------- */
+function scoreWords(text){
+  var tokens=text.toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  return S.words.filter(function(w){return tokens.some(function(t){return t===w||t===w+'s'||t+'s'===w})}).length;
+}
+function recallForm(title,prompt,cb){
+  show('<div class="card"><p class="eyebrow">'+title+'</p><p class="q">'+prompt+'</p><textarea id="ta" class="field" rows="7" placeholder="One word per line"></textarea><button class="btn" id="sub">Submit</button></div>');
+  $('#ta').focus();
+  $('#sub').onclick=function(){cb($('#ta').value)};
+}
+function runWords1(done){
+  S.words=shuffle(POOL).slice(0,12);
+  var left=45;
+  show('<div class="card center"><p class="eyebrow">Memorise these 12 words</p><div class="timer mono" id="t">45</div><div class="words">'+
+    S.words.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div><button class="btn" id="rdy">I\u2019m ready</button></div>');
+  every(function(){left--;var t=$('#t');if(t)t.textContent=left;if(left<=0)recall()},1000);
+  $('#rdy').onclick=recall;
+  function recall(){
+    recallForm('Recall','Type every word you remember. Order does not matter.',function(v){
+      var c=scoreWords(v);
+      done({score:c/12*100,note:'Recalled '+c+' of 12 words. You will be asked again at the end.'});
+    });
+  }
+}
+function runWords2(done){
+  recallForm('Delayed recall','Earlier you memorised 12 words. Type as many as you can still remember.',function(v){
+    var c=scoreWords(v);
+    done({score:c/12*100,note:'Delayed recall: '+c+' of 12 words'});
+  });
+}
+
+/* ---------- 2: digit span ---------- */
+function runDigits(done){
+  function phase(rev,cb){
+    var len=rev?2:3,fails=0,best=rev?1:2,max=rev?8:9;
+    function trial(){
+      var seq=[];
+      for(var i=0;i<len;i++){var d;do{d=rand(0,9)}while(i&&d===seq[i-1]);seq.push(d)}
+      var tag=(rev?'Backward':'Forward')+' \u00b7 length '+len;
+      show('<div class="card center"><p class="eyebrow">'+tag+'</p><div class="bigdigit mono" id="d"></div><p class="muted">Watch the digits'+(rev?'. You will type them in reverse.':'.')+'</p></div>');
+      var el=$('#d'),k=0;
+      function step(){
+        if(k>=seq.length){el.textContent='';later(ask,300);return}
+        el.textContent=seq[k];
+        later(function(){el.textContent='';k++;later(step,250)},800);
+      }
+      later(step,800);
+      function ask(){
+        show('<div class="card center"><p class="eyebrow">'+tag+'</p><p class="q">Type the digits '+(rev?'in reverse order':'in the order shown')+'.</p><form id="f"><input id="a" class="field mono" inputmode="numeric" autocomplete="off" aria-label="Digits"><button class="btn" type="submit">Submit</button></form></div>');
+        $('#a').focus();
+        $('#f').onsubmit=function(e){
+          e.preventDefault();
+          var v=$('#a').value.replace(/\D/g,'');
+          var target=(rev?seq.slice().reverse():seq).join('');
+          if(v===target){best=len;fails=0;len++;if(len>max){cb(best);return}}
+          else{fails++;if(fails>=2){cb(best);return}}
+          trial();
+        };
+      }
+    }
+    trial();
+  }
+  phase(false,function(fw){
+    show('<div class="card center"><h2>Now the reverse version</h2><p class="lead">You will see digits again, but type them backward. For 4 7 2 you would type 274.</p><button class="btn" id="go2">Continue</button></div>');
+    $('#go2').onclick=function(){
+      phase(true,function(bw){
+        var s=((fw-2)/7+(bw-1)/7)/2*100;
+        done({score:s,note:'Forward span '+fw+', backward span '+bw+'. Typical adults: about 6 to 7 forward, 4 to 5 backward.'});
+      });
+    };
+  });
+}
+
+/* ---------- 3: spatial memory (Corsi-style) ---------- */
+function runCorsi(done){
+  var len=3,fails=0,best=2;
+  function trial(){
+    var seq=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,len);
+    var tiles='';for(var i=0;i<9;i++)tiles+='<button class="tile" data-k="'+i+'" disabled aria-label="Tile '+(i+1)+'"></button>';
+    show('<div class="card center"><p class="eyebrow">Length '+len+'</p><div class="corsi">'+tiles+'</div><p class="muted" id="msg">Watch the order.</p></div>');
+    var tl=Array.prototype.slice.call(stage.querySelectorAll('.tile')),i2=0;
+    function step(){
+      if(i2>=seq.length){ask();return}
+      var t=tl[seq[i2]];t.classList.add('lit');
+      later(function(){t.classList.remove('lit');i2++;later(step,300)},650);
+    }
+    later(step,800);
+    function ask(){
+      $('#msg').textContent='Now tap the tiles in the same order.';
+      var p=0;
+      tl.forEach(function(t){
+        t.disabled=false;
+        t.onclick=function(){
+          t.classList.add('lit');later(function(){t.classList.remove('lit')},200);
+          if(+t.dataset.k!==seq[p]){tl.forEach(function(x){x.disabled=true});later(fail,450);return}
+          p++;
+          if(p===seq.length){tl.forEach(function(x){x.disabled=true});later(ok,450)}
+        };
+      });
+    }
+    function ok(){best=len;fails=0;len++;if(len>9){fin();return}trial()}
+    function fail(){fails++;if(fails>=2){fin();return}trial()}
+  }
+  function fin(){done({score:(best-2)/7*100,note:'Longest sequence: '+best+' tiles. Typical adults: about 5 to 6.'})}
+  trial();
+}
+
+/* ---------- 4: mental rotation ---------- */
+function norm(c){
+  var mx=Math.min.apply(null,c.map(function(p){return p[0]})),my=Math.min.apply(null,c.map(function(p){return p[1]}));
+  return c.map(function(p){return [p[0]-mx,p[1]-my]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
+}
+function kOf(c){return norm(c).join('|')}
+function rot90(c){return norm(c.map(function(p){return [p[1],-p[0]]}))}
+function mirror(c){return norm(c.map(function(p){return [-p[0],p[1]]}))}
+function rotK(c,k){for(var i=0;i<k;i++)c=rot90(c);return c}
+function dims(c){return {w:Math.max.apply(null,c.map(function(p){return p[0]}))+1,h:Math.max.apply(null,c.map(function(p){return p[1]}))+1}}
+var DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+function connected(c){
+  var set={};c.forEach(function(p){set[p.join(',')]=1});
+  var seen={};seen[c[0].join(',')]=1;var st=[c[0]],cnt=1;
+  while(st.length){var q=st.pop();
+    DIRS.forEach(function(d){var k=(q[0]+d[0])+','+(q[1]+d[1]);if(set[k]&&!seen[k]){seen[k]=1;cnt++;st.push([q[0]+d[0],q[1]+d[1]])}});}
+  return cnt===c.length;
+}
+function grow(n){
+  var cells=[[0,0]];
+  function has(x,y){return cells.some(function(c){return c[0]===x&&c[1]===y})}
+  while(cells.length<n){var b=pick(cells),d=pick(DIRS),x=b[0]+d[0],y=b[1]+d[1];if(!has(x,y))cells.push([x,y])}
+  return norm(cells);
+}
+function makeRot(n){
+  for(var g=0;g<600;g++){
+    var t=grow(n),d=dims(t);if(d.w>4||d.h>4)continue;
+    var rots=[0,1,2,3].map(function(k){return rotK(t,k)}),rk=rots.map(kOf);
+    var m=mirror(t),mr=[0,1,2,3].map(function(k){return rotK(m,k)});
+    if(mr.some(function(c){return rk.indexOf(kOf(c))>-1}))continue;
+    var correct=rots[pick([1,2,3])];
+    var two=shuffle([0,1,2,3]).slice(0,2),d1=mr[two[0]],d2=mr[two[1]],d3=null;
+    for(var tr=0;tr<40&&!d3;tr++){
+      var base=rots[rand(0,3)].map(function(p){return p.slice()});
+      base.splice(rand(0,base.length-1),1);
+      var nb=pick(base),dd=pick(DIRS),np=[nb[0]+dd[0],nb[1]+dd[1]];
+      if(base.some(function(p){return p[0]===np[0]&&p[1]===np[1]}))continue;
+      var cand=norm(base.concat([np])),dm=dims(cand);
+      if(dm.w>4||dm.h>4||!connected(cand)||rk.indexOf(kOf(cand))>-1)continue;
+      d3=cand;
+    }
+    if(!d3)continue;
+    var opts=[correct,d1,d2,d3],seen={};
+    opts.forEach(function(o){seen[kOf(o)]=1});
+    if(Object.keys(seen).length<4)continue;
+    return {t:t,opts:opts};
+  }
+  return makeRot(n);
+}
+function shapeSvg(cells){
+  var d=dims(cells),ox=(100-d.w*20)/2,oy=(100-d.h*20)/2;
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="Block shape">'+cells.map(function(p){
+    return '<rect class="cell" x="'+(ox+p[0]*20)+'" y="'+(oy+p[1]*20)+'" width="20" height="20" rx="2"/>'}).join('')+'</svg>';
+}
+function runRot(done){
+  var items=[5,5,5,6,6,6,7,7].map(makeRot),n=0,correct=0;
+  function render(){
+    var it=items[n];
+    var order=shuffle(it.opts.map(function(o,k){return {o:o,k:k}}));
+    show('<div class="card center"><p class="eyebrow">Item '+(n+1)+' of '+items.length+'</p><p class="q">Which option is the target shape turned around, without flipping it over?</p><div class="rot-target">'+shapeSvg(it.t)+'</div><p class="muted small">Target</p><div class="rot-opts">'+
+      order.map(function(x){return '<button data-k="'+x.k+'" aria-label="Option">'+shapeSvg(x.o)+'</button>'}).join('')+'</div></div>');
+    stage.querySelectorAll('.rot-opts button').forEach(function(b){b.onclick=function(){
+      if(+b.dataset.k===0)correct++;
+      n++;if(n<items.length)render();else done({score:correct/items.length*100,note:correct+' of '+items.length+' correct (guessing gives about 2)'});
+    }});
+  }
+  render();
+}
+
+/* ---------- 8: task switching ---------- */
+function flexShape(shp,col){
+  var el=shp==='circle'?'<circle cx="50" cy="50" r="42" class="c-'+col+'"/>':'<rect x="10" y="10" width="80" height="80" rx="4" class="c-'+col+'"/>';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+el+'</svg>';
+}
+function runFlex(done){
+  var N=36,PR=4,seq=[],cue=pick(['color','shape']);
+  while(seq.length<N){var run=rand(1,3);for(var i=0;i<run&&seq.length<N;i++)seq.push(cue);cue=cue==='color'?'shape':'color'}
+  var t=0,rec=[];
+  function trial(){
+    if(t>=N){fin();return}
+    var cu=seq[t],col=pick(['red','blue']),shp=pick(['circle','square']);
+    var kind=t===0?'first':(seq[t-1]===cu?'repeat':'switch');
+    var lab=cu==='color'?['Red','Blue']:['Circle','Square'];
+    var pr=t<PR;
+    show('<div class="card center"><p class="eyebrow">'+(pr?'Practice '+(t+1)+' of '+PR:'Trial '+(t-PR+1)+' of '+(N-PR))+'</p><div class="cue '+cu+'">'+cu.toUpperCase()+'</div><div class="stim">'+flexShape(shp,col)+'</div><div class="two"><button class="opt" data-v="'+lab[0].toLowerCase()+'">'+lab[0]+'</button><button class="opt" data-v="'+lab[1].toLowerCase()+'">'+lab[1]+'</button></div><p class="muted small">Keyboard: left and right arrow keys</p></div>');
+    var t0=performance.now(),answered=false;
+    function answer(v){
+      if(answered)return;answered=true;
+      var rt=performance.now()-t0,target=cu==='color'?col:shp;
+      rec.push({kind:kind,ok:v===target,rt:rt,practice:pr});
+      var s=stage.querySelector('.stim');if(s)s.innerHTML='';
+      t++;later(trial,250);
+    }
+    stage.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(b.dataset.v)}});
+    keyHandler=function(e){
+      if(e.key==='ArrowLeft')answer(lab[0].toLowerCase());
+      else if(e.key==='ArrowRight')answer(lab[1].toLowerCase());
+    };
+  }
+  function fin(){
+    var sc=rec.filter(function(r){return !r.practice&&r.kind!=='first'});
+    var acc=sc.filter(function(r){return r.ok}).length/sc.length;
+    var rp=mean(sc.filter(function(r){return r.ok&&r.kind==='repeat'}).map(function(r){return r.rt}));
+    var sw=mean(sc.filter(function(r){return r.ok&&r.kind==='switch'}).map(function(r){return r.rt}));
+    var cost=(isNaN(rp)||isNaN(sw))?800:Math.max(0,sw-rp);
+    var swScore=clamp(1-(cost-100)/700,0,1);
+    done({score:(0.6*acc+0.4*swScore)*100,note:Math.round(acc*100)+'% accurate. Switching cost about '+Math.round(cost)+' ms (smaller is more flexible).'});
+  }
+  show('<div class="card center"><h2>Task switching</h2><p class="lead">A word tells you what to judge. If it says <b>COLOR</b>, choose the shape\u2019s color. If it says <b>SHAPE</b>, choose its shape. The word changes without warning. Be fast and accurate. The first 4 trials are practice.</p><button class="btn" id="g">Begin practice</button></div>');
+  $('#g').onclick=trial;
+}
+
+/* ---------- 9: reaction speed ---------- */
+function runSpeed(done){
+  var rts=[],TOTAL=6;
+  function trial(){
+    show('<div class="card center"><p class="eyebrow">Trial '+(rts.length+1)+' of '+TOTAL+(rts.length===0?' (warm-up)':'')+'</p><button class="react wait" id="r">Wait for green</button><p class="muted small" style="margin-top:10px">Tap the box or press the space bar as soon as it turns green.</p></div>');
+    var b=$('#r'),state='wait',t0=0;
+    var armed=later(function(){state='go';t0=performance.now();b.className='react go';b.textContent='TAP NOW'},rand(1200,3200));
+    function press(){
+      if(state==='go'){
+        var rt=performance.now()-t0;state='done';rts.push(rt);
+        b.className='react done';b.textContent=Math.round(rt)+' ms';
+        later(function(){if(rts.length>=TOTAL)fin();else trial()},900);
+      }else if(state==='wait'){
+        state='done';clearTimeout(armed);
+        b.className='react early';b.textContent='Too early. Restarting.';
+        later(trial,1200);
+      }
+    }
+    b.onpointerdown=function(e){e.preventDefault();press()};
+    keyHandler=function(e){if(e.code==='Space'){e.preventDefault();press()}};
+  }
+  function fin(){
+    var m=median(rts.slice(1));
+    done({score:clamp((500-m)/300,0,1)*100,note:'Median reaction time '+Math.round(m)+' ms. Typical young adults: about 220 to 300 ms.'});
+  }
+  trial();
+}
+
+/* ---------- 10: divergent thinking ---------- */
+function runDiv(done){
+  var left=90;
+  show('<div class="card"><p class="eyebrow">Idea generation</p><p class="q">List as many different uses for a <b>brick</b> as you can. One idea per line. Aim for variety, not just quantity.</p><div class="timer mono" id="t">90</div><textarea id="ta" class="field" rows="9" placeholder="Doorstop&#10;Paperweight&#10;..."></textarea><button class="btn" id="fin">Finish</button></div>');
+  $('#ta').focus();
+  every(function(){left--;var t=$('#t');if(t)t.textContent=left;if(left<=0)fin()},1000);
+  $('#fin').onclick=fin;
+  function fin(){
+    var ta=$('#ta'),raw=ta?ta.value:'',seen={},n=0;
+    raw.split(/\n|;/).forEach(function(s){
+      s=s.trim().toLowerCase().replace(/^[\-\d\.\)\s]+/,'');
+      if(s.length>=3&&!seen[s]){seen[s]=1;n++}
+    });
+    done({score:Math.min(100,n/12*100),note:n+' distinct ideas in 90 seconds. Check your own list: how many different categories do they cover?'});
+  }
+}
+
+/* ---------- module list ---------- */
+var MODS=[
+ {key:'words1',title:'Word memorisation',mins:2,measures:'verbal memory',how:'You will see 12 common words for 45 seconds. Then type as many as you can remember.',run:runWords1},
+ {key:'digits',title:'Digit span',mins:3,measures:'working memory (holding and reordering information)',how:'Digits appear one at a time. Type them back in order, then in reverse. The sequences grow until you miss two in a row at the same length.',run:runDigits},
+ {key:'corsi',title:'Spatial sequence',mins:3,measures:'visual-spatial memory',how:'Tiles on a 3 by 3 grid light up in a sequence. Repeat the sequence by tapping the same tiles in the same order.',run:runCorsi},
+ {key:'rotation',title:'Mental rotation',mins:4,measures:'spatial manipulation',how:'Each item shows a block shape. Pick the option that is the same shape turned around. The wrong options are mirror images or have one block moved. Eight items, getting harder.',run:runRot},
+ {key:'logic',title:'Logical reasoning',mins:4,measures:'deduction, pattern finding, analogy',how:'Eight reasoning questions with four answers each. There is no time limit, but do not stall on one question.',run:mcqModule(LOGIC,'Question')},
+ {key:'problem',title:'Problem solving',mins:4,measures:'multi-step reasoning and resisting tempting wrong answers',how:'Seven word problems. Some have an obvious answer that is wrong. Use paper only if you must, ideally none.',run:mcqModule(PROB,'Problem')},
+ {key:'knowledge',title:'General knowledge',mins:3,measures:'stored knowledge across science, history, geography and language',how:'Twelve questions. Pick the best answer. If you are unsure, make your best guess.',run:mcqModule(KNOW,'Question')},
+ {key:'vocab',title:'Vocabulary',mins:2,measures:'verbal knowledge',how:'Choose the word or phrase closest in meaning to the word shown.',run:mcqModule(VOCAB,'Word')},
+ {key:'flex',title:'Task switching',mins:3,measures:'cognitive flexibility and attention control',how:'Switch quickly between judging color and judging shape, following a cue word on each trial.',run:runFlex},
+ {key:'speed',title:'Reaction speed',mins:1,measures:'processing speed',how:'Wait for the box to turn green, then tap it as fast as you can. Six trials. Tapping early restarts the trial.',run:runSpeed},
+ {key:'div',title:'Idea generation',mins:2,measures:'divergent thinking and creative fluency',how:'You get 90 seconds to list unusual uses for an everyday object.',run:runDiv},
+ {key:'words2',title:'Delayed recall',mins:1,measures:'longer-delay verbal memory',how:'One last memory check. No new words this time.',run:runWords2}
+];
+
+var DOM=[
+ {k:'wm',n:'Working memory',s:'Working memory',src:['digits'],tip:'Practise chunking digits into groups of three, and do mental arithmetic without paper.'},
+ {k:'vmem',n:'Verbal memory',s:'Verbal memory',src:['words1','words2'],tip:'Link items into a vivid story or place them along a familiar route in your head.'},
+ {k:'smem',n:'Spatial memory',s:'Spatial memory',src:['corsi'],tip:'Turn the sequence into a shape or path instead of remembering tiles one by one.'},
+ {k:'rot',n:'Spatial manipulation',s:'Rotation',src:['rotation'],tip:'Tangrams, 3D modelling and physical puzzles build this. Imagine turning the whole object, not comparing parts.'},
+ {k:'logic',n:'Logical reasoning',s:'Logic',src:['logic'],tip:'Write the rule down before testing answers. Practise syllogisms and number series.'},
+ {k:'prob',n:'Problem solving',s:'Problem solving',src:['problem'],tip:'Name the unknowns and set up the equation before answering. Distrust answers that come instantly.'},
+ {k:'know',n:'Knowledge and language',s:'Knowledge',src:['knowledge','vocab'],tip:'Read widely and review facts with spaced repetition.'},
+ {k:'flex',n:'Cognitive flexibility',s:'Flexibility',src:['flex'],tip:'Deliberately alternate between two kinds of task and practise changing rules quickly.'},
+ {k:'speed',n:'Processing speed',s:'Speed',src:['speed'],tip:'Sleep, warm-up and device lag affect this most. Retest when rested.'},
+ {k:'div',n:'Divergent thinking',s:'Divergent',src:['div'],tip:'Set a timer, name categories first, then fill each category with ideas.'}
+];
+
+/* ---------- flow ---------- */
+var S={res:{},i:-1,words:[]};
+function updateBar(final){
+  segEl.innerHTML=MODS.map(function(m,i){return '<i class="'+(final||i<S.i?'done':(i===S.i?'cur':''))+'"></i>'}).join('');
+  stepEl.textContent=final?'Results':(S.i<0?'':(S.i+1)+' / '+MODS.length);
+}
+function start(){
+  S={res:{},i:-1,words:[]};updateBar();
+  show('<div class="card"><p class="eyebrow">About 30 to 35 minutes</p><h1>Cognitive profile test</h1><p class="lead">Twelve short sections measure memory, reasoning, spatial skills, knowledge, mental flexibility and speed. At the end you get a profile across ten areas, not a single IQ number.</p>'+
+   '<h3>Before you begin</h3><ul class="list"><li>Sit somewhere quiet and take it when you are rested.</li><li>No notes, calculator or searching. Paper is fine for the problem section only if you really need it.</li><li>A keyboard or tablet gives the most reliable speed results.</li><li>You get no feedback on answers until the end, so keep going even when unsure.</li></ul>'+
+   '<p class="muted small">This is a self-assessment, not a clinical or normed test. Scores describe your performance on this test\u2019s own scale. Sleep, mood and focus move them a lot, so treat the result as a snapshot.</p>'+
+   '<button class="btn" id="go">Begin</button></div>');
+  $('#go').onclick=function(){intro(0)};
+}
+function intro(i){
+  var m=MODS[i];
+  if(m.key==='words2'&&!S.res.words1){advance(i);return}
+  S.i=i;updateBar();
+  show('<div class="card"><p class="eyebrow">Section '+(i+1)+' of '+MODS.length+' \u00b7 about '+m.mins+' min</p><h2>'+m.title+'</h2><p class="lead">'+m.how+'</p><p class="muted small">Measures: '+m.measures+'</p><div class="row"><button class="btn" id="go">Start</button><button class="btn ghost" id="skip">Skip section</button></div></div>');
+  $('#go').onclick=function(){m.run(function(res){complete(i,res)})};
+  $('#skip').onclick=function(){S.res[m.key]=null;advance(i)};
+}
+function complete(i,res){
+  S.res[MODS[i].key]=res;
+  var last=i>=MODS.length-1;
+  show('<div class="card center"><p class="eyebrow">Section '+(i+1)+' complete</p><h2>'+res.note+'</h2><button class="btn" id="c">'+(last?'See my profile':'Continue')+'</button></div>');
+  $('#c').onclick=function(){advance(i)};
+}
+function advance(i){if(i+1<MODS.length)intro(i+1);else results()}
+
+/* ---------- results ---------- */
+function band(s){return s>=85?'Very strong':s>=70?'Strong':s>=50?'Solid':s>=30?'Developing':'Needs work'}
+function radar(rows){
+  var cx=230,cy=170,R=105,n=rows.length;
+  function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  var out='<svg class="radar" viewBox="0 0 460 340" role="img" aria-label="Radar chart of domain scores">';
+  [25,50,75,100].forEach(function(p){out+='<polygon class="ring" points="'+rows.map(function(_,i){return pt(i,R*p/100).join(',')}).join(' ')+'"/>'});
+  rows.forEach(function(_,i){var p=pt(i,R);out+='<line class="axis" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'"/>'});
+  out+='<polygon class="poly" points="'+rows.map(function(r,i){return pt(i,R*(r.score||0)/100).join(',')}).join(' ')+'"/>';
+  rows.forEach(function(r,i){var p=pt(i,R*(r.score||0)/100);out+='<circle class="dot" cx="'+p[0]+'" cy="'+p[1]+'" r="3.5"/>'});
+  rows.forEach(function(r,i){
+    var a=-Math.PI/2+i*2*Math.PI/n,c=Math.cos(a),s=Math.sin(a),p=pt(i,R+14);
+    var anchor=Math.abs(c)<0.2?'middle':(c>0?'start':'end'),dy=s>0.5?10:(s<-0.5?-2:4);
+    out+='<text class="lbl" x="'+p[0]+'" y="'+(p[1]+dy)+'" text-anchor="'+anchor+'">'+r.s+'</text>';
+  });
+  return out+'</svg>';
+}
+function results(){
+  S.i=MODS.length;updateBar(true);
+  var prev=null;
+  try{prev=JSON.parse(localStorage.getItem('cogprofile-v1')||'null')}catch(e){}
+  var rows=DOM.map(function(d){
+    var parts=d.src.map(function(k){return S.res[k]}).filter(Boolean);
+    var score=parts.length?Math.round(mean(parts.map(function(p){return p.score}))):null;
+    var r={};for(var k in d)r[k]=d[k];r.score=score;r.notes=parts.map(function(p){return p.note});return r;
+  });
+  var done=rows.filter(function(r){return r.score!==null});
+  var overall=done.length?Math.round(mean(done.map(function(r){return r.score}))):null;
+  try{var o={};rows.forEach(function(r){o[r.k]=r.score});localStorage.setItem('cogprofile-v1',JSON.stringify({t:Date.now(),s:o}))}catch(e){}
+  var sorted=done.slice().sort(function(a,b){return b.score-a.score});
+  var top=sorted.slice(0,2),low=sorted.length>=4?sorted.slice(-2).reverse():[];
+  var prevDate=prev&&prev.t?new Date(prev.t).toLocaleDateString():'';
+
+  var html='<div class="card"><p class="eyebrow">Your profile</p>'+
+    (overall!==null?'<div class="big">'+overall+'</div><p class="lead" style="margin-bottom:6px">Average across '+done.length+' completed area'+(done.length===1?'':'s')+', on this test\u2019s own scale from 0 to 100.</p>':'<p class="lead">No sections were completed.</p>')+
+    '<p class="muted small">This is not an IQ score and it is not compared with a population. A score of 70 means you answered about 70% of what this test asked, so use it to compare your own areas with each other and to track change over time.</p>'+
+    radar(rows)+'</div>';
+
+  html+='<div class="card"><h2>Area by area</h2>'+rows.map(function(r){
+    var delta='';
+    if(prev&&prev.s&&typeof prev.s[r.k]==='number'&&r.score!==null){var d=r.score-prev.s[r.k];delta=' \u00b7 '+(d>0?'+':'')+d+' vs '+prevDate}
+    return '<div class="rb"><div class="rb-h"><span class="rb-n">'+r.n+'</span><span class="rb-s mono">'+(r.score===null?'Skipped':r.score)+'</span></div>'+
+      '<div class="track"><i style="width:'+(r.score||0)+'%"></i></div>'+
+      '<p class="rb-note">'+(r.score===null?'Not completed':'<b>'+band(r.score)+'</b> \u00b7 '+r.notes.join(' \u00b7 ')+delta)+'</p></div>';
+  }).join('')+'</div>';
+
+  if(done.length>=4){
+    html+='<div class="card two-col"><div><h3><span class="tag">Strongest</span></h3>'+top.map(function(r){return '<p><b>'+r.n+'</b> ('+r.score+')</p>'}).join('')+'</div>'+
+      '<div><h3><span class="tag warn">Most room to grow</span></h3>'+low.map(function(r){return '<p><b>'+r.n+'</b> ('+r.score+'). '+r.tip+'</p>'}).join('')+'</div></div>';
+  }
+
+  html+='<div class="card"><h3>How to read this</h3><ul class="list small muted"><li>Each area rests on 1 or 2 short sections, so a single score can swing by 10 to 15 points from one sitting to the next.</li><li>Speed and flexibility depend on your device and input. A slow screen or trackpad lowers them.</li><li>Divergent thinking is scored by counting distinct ideas, which rewards typing volume. Judge variety yourself.</li><li>Memory words and puzzle shapes are random each time, so retesting in a few weeks is a fair comparison.</li><li>For concerns about attention, memory or learning, a qualified clinician or psychologist can give validated testing. This page cannot.</li></ul>'+
+    '<div class="row"><button class="btn" id="copy">Copy summary</button><button class="btn ghost" id="again">Take it again</button></div><textarea id="cp" class="field" rows="8" hidden readonly></textarea></div>';
+  show(html);
+
+  var txt='Cognitive profile test'+(overall!==null?' (average '+overall+')':'')+'\n'+rows.map(function(r){return r.n+': '+(r.score===null?'skipped':r.score)}).join('\n');
+  $('#copy').onclick=function(){
+    function fallback(){var ta=$('#cp');ta.hidden=false;ta.value=txt;ta.focus();ta.select()}
+    try{navigator.clipboard.writeText(txt).then(function(){$('#copy').textContent='Copied'},fallback)}catch(e){fallback()}
+  };
+  $('#again').onclick=start;
+}
+
+start();
+})();
+</script>
+
+</body></html>

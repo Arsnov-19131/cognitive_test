@@ -1,9 +1,5 @@
-# cognitive_test
-Cognitive profile test
-
-About 30 to 35 minutes
-
 # Cognitive profile test
+About 30 to 35 minutes
 
 Twelve short sections measure memory, reasoning, spatial skills, knowledge, mental flexibility and speed. At the end you get a profile across ten areas, not a single IQ number.
 
